@@ -74,10 +74,9 @@ html:root {
   display: none;
 }
 
-/* Commands stay on one line each and scroll sideways on narrow screens. */
 pre {
-  overflow-x: auto;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: 0.75rem;
   border: 1px solid var(--border-subtle);
