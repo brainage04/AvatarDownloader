@@ -3,6 +3,10 @@ html:root {
   --control-border: var(--border-strong);
 }
 
+.stack p {
+  text-wrap: balance;
+}
+
 .plugin-hero {
   display: grid;
   gap: 1rem;
