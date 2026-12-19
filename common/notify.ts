@@ -10,19 +10,13 @@ export interface Notice {
 }
 
 export interface NotifierOptions {
-    /** Shows a toast through the client. May throw when Vencord's lazy lookup finds no toast module (seen on 1.15.16). */
     toast(notice: Notice): void;
-    /** Shown instead once the toast has failed. May throw or reject. */
     fallback(notice: Notice): void | Promise<void>;
     log(message: string, error: unknown): void;
 }
 
-/**
- * Returns a notify function that never throws, so a broken toast cannot stop the action that reports through it.
- * After the first failed toast every notice goes to the fallback: Vencord retries a failed lazy lookup up to five
- * times, scanning every webpack module and logging each time (src/utils/lazy.ts:97 in Vencord 1.15.16).
- */
 export function createNotifier({ toast, fallback, log }: NotifierOptions) {
+    // Retrying a failed toast lookup rescans every webpack module (Vencord 1.15.16, src/utils/lazy.ts:97).
     let toastBroken = false;
 
     function showFallback(notice: Notice) {
