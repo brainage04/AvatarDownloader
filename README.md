@@ -28,11 +28,11 @@ Where the user has a server avatar in the current server, both clients also offe
 
 ```bash
 npm ci
-npm test        # tests for the shared avatar URLs in common/
+npm test        # tests for the shared code in common/
 npm run build   # Revenge build: dist/manifest.json and dist/index.js
 ```
 
-`common/` builds the avatar URLs and file names both clients use, `revenge/` holds the Revenge plugin and its manifest, and `index.ts` with `vencord/` is the Vencord userplugin. `site/` is the GitHub Pages site, which also serves the Revenge build (details in [site/README.md](site/README.md)).
+`common/` builds the avatar URLs and file names both clients use and holds the notification fallback Vencord uses when Discord's toast cannot be shown. `revenge/` holds the Revenge plugin and its manifest, and `index.ts` with `vencord/` is the Vencord userplugin. `site/` is the GitHub Pages site, which also serves the Revenge build (details in [site/README.md](site/README.md)).
 
 ## Licence
 

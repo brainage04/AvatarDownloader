@@ -22,6 +22,11 @@ export interface AvatarDownload {
     filename: string;
 }
 
+export interface AvatarDownloads {
+    avatar: AvatarDownload;
+    serverAvatar?: AvatarDownload;
+}
+
 function extension(hash: string) {
     return hash.startsWith("a_") ? "gif" : "png";
 }
@@ -59,4 +64,10 @@ export function serverAvatar(user: AvatarUser, guildId: string, memberAvatar: st
         url: `${CDN}/guilds/${guildId}/users/${user.id}/avatars/${memberAvatar}.${ext}?size=${MAX_SIZE}`,
         filename: `${safeName(user.username)}-server-avatar.${ext}`
     };
+}
+
+export function avatarDownloads(user: AvatarUser, guildId?: string | null, memberAvatar?: string | null): AvatarDownloads {
+    const avatar = userAvatar(user);
+    if (!guildId || !memberAvatar) return { avatar };
+    return { avatar, serverAvatar: serverAvatar(user, guildId, memberAvatar) };
 }

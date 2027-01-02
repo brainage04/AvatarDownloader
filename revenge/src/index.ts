@@ -10,7 +10,7 @@ import { after } from "@vendetta/patcher";
 import { showConfirmationAlert } from "@vendetta/ui/alerts";
 import { showToast } from "@vendetta/ui/toasts";
 
-import { type AvatarDownload, type AvatarUser, serverAvatar, userAvatar } from "../../common/avatar";
+import { type AvatarDownload, type AvatarUser, avatarDownloads } from "../../common/avatar";
 
 interface ProfileAvatarProps {
     user?: AvatarUser;
@@ -53,14 +53,15 @@ function onLoad() {
             const memberAvatar: string | undefined = guildId
                 ? guildMemberStore?.getMember(guildId, user.id)?.avatar ?? undefined
                 : undefined;
+            const { avatar, serverAvatar } = avatarDownloads(user, guildId, memberAvatar);
             showConfirmationAlert({
                 title: "Download avatar",
                 content: `Save ${user.username}'s profile picture to your Downloads folder.`,
                 confirmText: "Avatar",
-                onConfirm: () => void download(userAvatar(user), mediaManager),
-                secondaryConfirmText: guildId && memberAvatar ? "Server avatar" : undefined,
-                onConfirmSecondary: guildId && memberAvatar
-                    ? () => void download(serverAvatar(user, guildId, memberAvatar), mediaManager)
+                onConfirm: () => void download(avatar, mediaManager),
+                secondaryConfirmText: serverAvatar ? "Server avatar" : undefined,
+                onConfirmSecondary: serverAvatar
+                    ? () => void download(serverAvatar, mediaManager)
                     : undefined,
                 cancelText: "Cancel"
             });

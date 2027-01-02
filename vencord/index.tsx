@@ -13,7 +13,7 @@ import { saveFile } from "@utils/web";
 import type { User } from "@vencord/discord-types";
 import { GuildMemberStore, Menu, showToast } from "@webpack/common";
 
-import { type AvatarDownload, serverAvatar, userAvatar } from "../common/avatar";
+import { type AvatarDownload, avatarDownloads } from "../common/avatar";
 import { createNotifier } from "../common/notify";
 
 const logger = new Logger("AvatarDownloader");
@@ -42,6 +42,7 @@ async function download({ url, filename }: AvatarDownload) {
 const userContextMenuPatch: NavContextMenuPatchCallback = (children, { user, guildId }: { user?: User; guildId?: string; }) => {
     if (!user) return;
     const memberAvatar = guildId ? GuildMemberStore.getMember(guildId, user.id)?.avatar : undefined;
+    const { avatar, serverAvatar } = avatarDownloads(user, guildId, memberAvatar);
 
     children.splice(-1, 0, (
         <Menu.MenuGroup>
@@ -50,15 +51,15 @@ const userContextMenuPatch: NavContextMenuPatchCallback = (children, { user, gui
                 label="Download Avatar"
                 icon={CloudDownloadIcon}
                 leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
-                action={() => void download(userAvatar(user))}
+                action={() => void download(avatar)}
             />
-            {guildId && memberAvatar && (
+            {serverAvatar && (
                 <Menu.MenuItem
                     id="avatar-downloader-server-avatar"
                     label="Download Server Avatar"
                     icon={CloudDownloadIcon}
                     leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
-                    action={() => void download(serverAvatar(user, guildId, memberAvatar))}
+                    action={() => void download(serverAvatar)}
                 />
             )}
         </Menu.MenuGroup>

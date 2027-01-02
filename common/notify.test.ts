@@ -49,9 +49,9 @@ test("a throwing toast does not throw and shows the notice through the fallback"
     const calls = recorder();
     const notify = createNotifier({ ...calls.options, toast: brokenToast });
 
-    assert.doesNotThrow(() => notify({ text: "Could not download the avatar: Failed to fetch" }));
+    assert.doesNotThrow(() => notify({ text: "Could not download the avatar: Failed to fetch", variant: "critical" }));
 
-    assert.deepEqual(calls.fallbacks, [{ text: "Could not download the avatar: Failed to fetch" }]);
+    assert.deepEqual(calls.fallbacks, [{ text: "Could not download the avatar: Failed to fetch", variant: "critical" }]);
     assert.deepEqual(calls.logs, ["Toasts are broken, showing notifications instead"]);
 });
 
